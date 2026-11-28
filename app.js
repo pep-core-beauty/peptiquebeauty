@@ -813,4 +813,14 @@ trackingInput?.addEventListener('keydown', e => {
     trackOrder();
   }
 });
+
+// Welcome screen: keep the existing storefront hidden until the visitor enters.
+document.body.classList.add('welcome-gate');
+const welcomeScreen = document.querySelector('#welcome-screen');
+document.querySelector('#enter-shop')?.addEventListener('click', () => {
+  document.body.classList.remove('welcome-gate');
+  if (welcomeScreen) welcomeScreen.hidden = true;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+});
+
 syncCategoryFilters();renderProducts();updateCart();loadLiveStocks();

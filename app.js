@@ -824,3 +824,44 @@ document.querySelector('#enter-shop')?.addEventListener('click', () => {
 });
 
 syncCategoryFilters();renderProducts();updateCart();loadLiveStocks();
+
+// Peptique resource hub: internal pages and an educational peptide sequence calculator.
+(() => {
+  const hub = document.querySelector('#welcome-hub');
+  const welcomeFrame = document.querySelector('#welcome-frame');
+  const pages = [...document.querySelectorAll('.hub-page')];
+  const showPage = (name) => {
+    if (hub) hub.hidden = true;
+    if (welcomeFrame) welcomeFrame.hidden = true;
+    pages.forEach(page => { page.hidden = page.id !== `hub-page-${name}`; });
+    document.querySelector('#welcome-screen')?.scrollTo({top:0, behavior:'instant'});
+  };
+  document.querySelectorAll('[data-hub-page]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.hubPage)));
+  document.querySelectorAll('[data-hub-back]').forEach(button => button.addEventListener('click', () => {
+    pages.forEach(page => page.hidden = true);
+    if (welcomeFrame) welcomeFrame.hidden = false;
+    if (hub) hub.hidden = false;
+    document.querySelector('#welcome-screen')?.scrollTo({top: welcomeFrame?.offsetHeight || 0, behavior:'smooth'});
+  }));
+  document.querySelector('#hub-enter-shop')?.addEventListener('click', () => {
+    document.body.classList.remove('welcome-gate');
+    const welcome = document.querySelector('#welcome-screen');
+    if (welcome) welcome.hidden = true;
+    window.scrollTo({top:0, behavior:'instant'});
+  });
+
+  const residueMass = {A:71.0788,R:156.1875,N:114.1038,D:115.0886,C:103.1388,E:129.1155,Q:128.1307,G:57.0519,H:137.1411,I:113.1594,L:113.1594,K:128.1741,M:131.1926,F:147.1766,P:97.1167,S:87.0782,T:101.1051,W:186.2132,Y:163.1760,V:99.1326};
+  const calcButton = document.querySelector('#calculate-peptide');
+  calcButton?.addEventListener('click', () => {
+    const field = document.querySelector('#peptide-sequence');
+    const result = document.querySelector('#peptide-result');
+    const sequence = (field?.value || '').toUpperCase().replace(/\s+/g,'');
+    if (!sequence) { result.hidden = false; result.textContent = 'Please enter an amino-acid sequence first.'; return; }
+    const invalid = [...sequence].filter(letter => !(letter in residueMass));
+    if (invalid.length) { result.hidden = false; result.textContent = `Unrecognized code(s): ${[...new Set(invalid)].join(', ')}. Use the 20 standard one-letter amino-acid codes.`; return; }
+    const residueTotal = [...sequence].reduce((sum, letter) => sum + residueMass[letter], 0);
+    const molecularWeight = residueTotal + 18.01528; // add terminal water for an unmodified linear peptide
+    result.hidden = false;
+    result.innerHTML = `<strong>Estimated molecular weight</strong><br>${molecularWeight.toFixed(2)} Da <span style="color:#947b80">(${(molecularWeight/1000).toFixed(4)} kDa)</span><br><strong>Sequence length</strong><br>${sequence.length} amino-acid residues`;
+  });
+})();

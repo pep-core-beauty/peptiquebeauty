@@ -663,3 +663,45 @@ body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
 
 /* Ensure the entry screen is fully removed after entering the shop. */
 .welcome-screen[hidden] { display: none !important; }
+
+
+/* Peptique resource hub and internal resource pages */
+.welcome-screen { display:block; }
+.welcome-frame { margin:0 auto; }
+.welcome-hub,.hub-page { width:min(820px,100%); margin:34px auto 70px; padding:clamp(22px,4vw,38px); border:1px solid #ead7d8; background:#fff; box-shadow:0 18px 55px rgba(74,18,30,.055); }
+.hub-eyebrow { margin:0 0 10px; color:#a80f24; font-size:10px; font-weight:800; letter-spacing:.22em; }
+.hub-title,.hub-page-title { margin:0; color:#760d20; font:500 clamp(30px,5vw,46px)/1.1 Georgia,'Times New Roman',serif; }
+.hub-title em,.hub-page-title em { color:#a80f24; font-weight:400; }
+.hub-intro,.hub-page-intro { margin:12px 0 28px; color:#80666b; font-size:14px; line-height:1.75; }
+.hub-section-label { margin:25px 0 10px; color:#a77d83; font-size:10px; font-weight:800; letter-spacing:.2em; }
+.hub-link { width:100%; display:flex; align-items:center; gap:14px; margin:9px 0; padding:13px 15px; border:1px solid #ead7d8; border-radius:14px; background:#fffdfd; color:#4b202a; text-align:left; cursor:pointer; transition:transform .18s,border-color .18s,background .18s; }
+.hub-link:hover { transform:translateY(-2px); border-color:#c98c98; background:#fff8f8; }
+.hub-icon,.hub-info-icon { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border:1px solid #ecd6da; border-radius:12px; background:#fbf0f2; color:#8b1830; font:22px Georgia,serif; }
+.hub-link-copy { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.hub-link-copy strong { font-size:14px; }
+.hub-link-copy small { color:#947b80; font-size:11px; line-height:1.5; }
+.hub-chevron { color:#a80f24; font-size:24px; }
+.hub-link-featured { background:#7b0f22; border-color:#7b0f22; color:white; }
+.hub-link-featured .hub-icon { background:rgba(255,255,255,.12); color:white; border-color:rgba(255,255,255,.3); }
+.hub-link-featured .hub-link-copy small,.hub-link-featured .hub-chevron { color:#f4dce1; }
+.hub-social { display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin-top:30px; padding-top:20px; border-top:1px solid #f0e2e4; color:#a77d83; font-size:10px; letter-spacing:.12em; }
+.hub-social a { color:#80142c; text-decoration:none; font-weight:700; letter-spacing:0; }
+.hub-footer { margin:24px 0 0; color:#b18d93; font-size:8px; letter-spacing:.18em; text-align:center; }
+.hub-page[hidden] { display:none !important; }
+.hub-back { margin:0 0 28px; padding:0; border:0; background:transparent; color:#8a263d; font-size:10px; font-weight:800; letter-spacing:.14em; cursor:pointer; }
+.hub-tool-card { padding:22px; border:1px solid #ead7d8; border-radius:16px; background:#fffafa; }
+.hub-tool-card label { display:block; margin-bottom:9px; color:#8a263d; font-size:10px; font-weight:800; letter-spacing:.15em; }
+.hub-tool-card textarea { width:100%; min-height:90px; padding:13px; border:1px solid #dfc7cc; border-radius:10px; background:white; color:#44202a; font:15px/1.5 monospace; resize:vertical; }
+.hub-helper { color:#927b80; font-size:11px; line-height:1.6; }
+.hub-primary { margin-top:10px; padding:13px 18px; border:0; border-radius:999px; background:#7b0f22; color:white; font-size:10px; font-weight:800; letter-spacing:.12em; cursor:pointer; }
+.hub-calculation-result { margin-top:16px; padding:16px; border:1px solid #e6cbd1; border-radius:12px; background:#fff; color:#4b202a; line-height:1.7; }
+.hub-calculation-result strong { color:#7b0f22; }
+.hub-disclaimer { margin:18px 0 0; padding:13px 15px; border-left:3px solid #b47a86; background:#fbf3f4; color:#80666b; font-size:11px; line-height:1.7; }
+.hub-info-card { display:flex; align-items:flex-start; gap:14px; margin:12px 0; padding:16px; border:1px solid #ead7d8; border-radius:14px; background:#fffdfd; }
+.hub-info-card strong { color:#54232f; font-size:14px; }
+.hub-info-card p { margin:5px 0 0; color:#80666b; font-size:12px; line-height:1.7; }
+.hub-info-icon { font-size:14px; font-weight:700; }
+.hub-contact-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.hub-contact-links a { padding:12px 18px; border-radius:999px; background:#7b0f22; color:#fff; font-size:11px; font-weight:700; text-decoration:none; }
+@media(max-width:700px) { .welcome-screen { padding:12px; } .welcome-frame { min-height:calc(100dvh - 24px); } .welcome-hub,.hub-page { margin:18px auto 35px; padding:22px 17px; } .hub-link { gap:11px; padding:12px; } .hub-link-copy strong { font-size:13px; } .hub-link-copy small { font-size:10px; } .hub-tool-card { padding:15px; } }
+.welcome-frame[hidden] { display:none !important; }

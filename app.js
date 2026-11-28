@@ -825,7 +825,7 @@ document.querySelector('#enter-shop')?.addEventListener('click', () => {
 
 syncCategoryFilters();renderProducts();updateCart();loadLiveStocks();
 
-// Peptique resource hub: internal pages and an educational peptide sequence calculator.
+// Peptique resource hub: internal consultation and research resource pages.
 (() => {
   const hub = document.querySelector('#welcome-hub');
   const welcomeFrame = document.querySelector('#welcome-frame');
@@ -848,32 +848,5 @@ syncCategoryFilters();renderProducts();updateCart();loadLiveStocks();
     const welcome = document.querySelector('#welcome-screen');
     if (welcome) welcome.hidden = true;
     window.scrollTo({top:0, behavior:'instant'});
-  });
-
-  const residueMass = {A:71.0788,R:156.1875,N:114.1038,D:115.0886,C:103.1388,E:129.1155,Q:128.1307,G:57.0519,H:137.1411,I:113.1594,L:113.1594,K:128.1741,M:131.1926,F:147.1766,P:97.1167,S:87.0782,T:101.1051,W:186.2132,Y:163.1760,V:99.1326};
-  const calcButton = document.querySelector('#calculate-peptide');
-  const sequenceField = document.querySelector('#peptide-sequence');
-  const result = document.querySelector('#peptide-result');
-  document.querySelector('#amino-acid-palette')?.addEventListener('click', event => {
-    const button = event.target.closest('[data-aa]');
-    if (!button || !sequenceField) return;
-    sequenceField.value += button.dataset.aa;
-    sequenceField.focus();
-  });
-  document.querySelector('#clear-peptide')?.addEventListener('click', () => {
-    if (sequenceField) sequenceField.value = '';
-    if (result) { result.hidden = true; result.textContent = ''; }
-  });
-  calcButton?.addEventListener('click', () => {
-    const sequence = (sequenceField?.value || '').toUpperCase().replace(/\s+/g,'');
-    if (!result) return;
-    if (!sequence) { result.hidden = false; result.textContent = 'Please enter or build an amino-acid sequence first.'; return; }
-    const invalid = [...sequence].filter(letter => !(letter in residueMass));
-    if (invalid.length) { result.hidden = false; result.textContent = `Unrecognized code(s): ${[...new Set(invalid)].join(', ')}. Use the 20 standard one-letter amino-acid codes.`; return; }
-    const residueTotal = [...sequence].reduce((sum, letter) => sum + residueMass[letter], 0);
-    const molecularWeight = residueTotal + 18.01528; // terminal water for an unmodified linear peptide
-    const composition = [...new Set(sequence)].sort().map(letter => `${letter}: ${(sequence.match(new RegExp(letter, 'g')) || []).length}`).join(' · ');
-    result.hidden = false;
-    result.innerHTML = `<strong>CALCULATION RESULTS</strong><div class="peptide-result-grid"><div class="peptide-result-stat"><span>Estimated molecular weight</span><strong>${molecularWeight.toFixed(2)} Da</strong></div><div class="peptide-result-stat"><span>Sequence length</span><strong>${sequence.length} residues</strong></div></div><div class="peptide-composition"><strong>Residue composition</strong><br>${composition}<br><strong>Sequence entered</strong><br><span style="font-family:monospace;overflow-wrap:anywhere">${sequence}</span></div>`;
   });
 })();

@@ -689,13 +689,6 @@ body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
 .hub-footer { margin:24px 0 0; color:#b18d93; font-size:8px; letter-spacing:.18em; text-align:center; }
 .hub-page[hidden] { display:none !important; }
 .hub-back { margin:0 0 28px; padding:0; border:0; background:transparent; color:#8a263d; font-size:10px; font-weight:800; letter-spacing:.14em; cursor:pointer; }
-.hub-tool-card { padding:22px; border:1px solid #ead7d8; border-radius:16px; background:#fffafa; }
-.hub-tool-card label { display:block; margin-bottom:9px; color:#8a263d; font-size:10px; font-weight:800; letter-spacing:.15em; }
-.hub-tool-card textarea { width:100%; min-height:90px; padding:13px; border:1px solid #dfc7cc; border-radius:10px; background:white; color:#44202a; font:15px/1.5 monospace; resize:vertical; }
-.hub-helper { color:#927b80; font-size:11px; line-height:1.6; }
-.hub-primary { margin-top:10px; padding:13px 18px; border:0; border-radius:999px; background:#7b0f22; color:white; font-size:10px; font-weight:800; letter-spacing:.12em; cursor:pointer; }
-.hub-calculation-result { margin-top:16px; padding:16px; border:1px solid #e6cbd1; border-radius:12px; background:#fff; color:#4b202a; line-height:1.7; }
-.hub-calculation-result strong { color:#7b0f22; }
 .hub-disclaimer { margin:18px 0 0; padding:13px 15px; border-left:3px solid #b47a86; background:#fbf3f4; color:#80666b; font-size:11px; line-height:1.7; }
 .hub-info-card { display:flex; align-items:flex-start; gap:14px; margin:12px 0; padding:16px; border:1px solid #ead7d8; border-radius:14px; background:#fffdfd; }
 .hub-info-card strong { color:#54232f; font-size:14px; }
@@ -706,19 +699,4 @@ body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
 @media(max-width:700px) { .welcome-screen { padding:12px; } .welcome-frame { min-height:calc(100dvh - 24px); } .welcome-hub,.hub-page { margin:18px auto 35px; padding:22px 17px; } .hub-link { gap:11px; padding:12px; } .hub-link-copy strong { font-size:13px; } .hub-link-copy small { font-size:10px; } .hub-tool-card { padding:15px; } }
 .welcome-frame[hidden] { display:none !important; }
 
-/* Expanded educational sequence calculator */
-.peptide-tool-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
-.peptide-tool-heading .hub-section-label { margin:0; }
-.peptide-tool-note { color:#a17f86; font-size:10px; letter-spacing:.08em; }
-.amino-acid-palette { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:7px; margin:0 0 20px; }
-.amino-acid-palette button { min-height:38px; border:1px solid #e8cfd4; border-radius:9px; background:#fff; color:#81152d; font-weight:750; cursor:pointer; transition:background .15s,border-color .15s,transform .15s; }
-.amino-acid-palette button:hover { background:#f9e9ed; border-color:#c98c98; transform:translateY(-1px); }
-.peptide-tool-actions { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
-.hub-secondary { margin-top:10px; padding:13px 18px; border:1px solid #e3c8ce; border-radius:999px; background:#fff; color:#7b0f22; font-size:10px; font-weight:800; letter-spacing:.12em; cursor:pointer; }
-.peptide-result-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
-.peptide-result-stat { padding:13px; border:1px solid #f0e1e4; border-radius:11px; background:#fffafa; }
-.peptide-result-stat span { display:block; color:#9b7c83; font-size:9px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
-.peptide-result-stat strong { display:block; margin-top:5px; color:#791128; font:600 22px Georgia,serif; overflow-wrap:anywhere; }
-.peptide-composition { margin-top:13px; padding-top:12px; border-top:1px solid #f0e2e4; color:#70565c; font-size:12px; line-height:1.8; }
-.peptide-composition strong { color:#7b0f22; }
-@media(max-width:520px) { .amino-acid-palette { grid-template-columns:repeat(5,minmax(0,1fr)); } .peptide-result-grid { grid-template-columns:1fr; } .peptide-tool-heading { align-items:flex-start; flex-direction:column; } }
+

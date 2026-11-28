@@ -607,3 +607,56 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* PEPTIQUE WELCOME / ENTRY SCREEN */
+body.welcome-gate { overflow: hidden; }
+body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
+.welcome-screen {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: clamp(12px, 3vw, 34px); overflow-y: auto;
+  background: #fffdfc; color: #3c1820;
+}
+.welcome-frame {
+  width: min(1120px, 100%); min-height: min(720px, calc(100dvh - 24px));
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr;
+  align-items: center; gap: clamp(20px, 5vw, 70px);
+  padding: clamp(25px, 5vw, 64px); border: 1px solid #ead7d8;
+  background: linear-gradient(135deg, #fff 0%, #fffafa 62%, #f8eeee 100%);
+  box-shadow: 0 24px 80px rgba(74, 18, 30, .08);
+}
+.welcome-topline { position: absolute; top: clamp(22px, 4vw, 42px); left: clamp(25px, 5vw, 64px); display:flex; align-items:center; gap:12px; color:#760d20; }
+.welcome-monogram { width:38px; height:38px; display:grid; place-items:center; border:1px solid #760d20; border-radius:50%; font:italic 23px Georgia,serif; }
+.welcome-wordmark { font: 18px Georgia,serif; letter-spacing:.2em; }
+.welcome-wordmark small { display:block; margin-top:4px; font:7px Inter,Arial,sans-serif; letter-spacing:.42em; }
+.welcome-content { position:relative; z-index:2; padding-top:65px; max-width:540px; }
+.welcome-kicker { margin:0 0 18px; color:#a80f24; font-size:10px; font-weight:800; letter-spacing:.23em; }
+.welcome-content h1 { margin:0; color:#760d20; font:500 clamp(46px, 6.5vw, 78px)/.98 Georgia,'Times New Roman',serif; letter-spacing:-.04em; }
+.welcome-content h1 em { color:#a80f24; font-weight:400; }
+.welcome-copy { max-width:420px; margin:24px 0 28px; color:#80666b; font-size:15px; line-height:1.8; }
+.welcome-enter { display:inline-flex; align-items:center; gap:24px; min-height:50px; padding:0 24px; border:0; border-radius:999px; background:#760d20; color:white; font-size:10px; font-weight:800; letter-spacing:.14em; cursor:pointer; transition:transform .2s, background .2s; }
+.welcome-enter:hover { transform:translateY(-2px); background:#5f0818; }
+.welcome-enter span { font-size:18px; font-weight:400; }
+.welcome-footnote { margin:28px 0 0; color:#a77d83; font-size:9px; letter-spacing:.22em; }
+.welcome-ornament { min-height:390px; position:relative; display:grid; place-items:center; }
+.ornament-ring { width:min(31vw, 340px); aspect-ratio:1; border:1px solid #dcbfc2; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.95) 0 42%, rgba(248,231,232,.55) 43% 70%, transparent 71%); box-shadow:0 18px 55px rgba(80,12,28,.08); }
+.ornament-ring:before,.ornament-ring:after { content:""; position:absolute; width:min(26vw,285px); aspect-ratio:1; border:1px solid #ecd9da; border-radius:50%; }
+.ornament-ring:after { width:min(21vw,230px); border-style:dashed; border-color:#d8b6ba; }
+.ornament-star { position:absolute; top:13%; right:12%; color:#a80f24; font:54px Georgia,serif; }
+.ornament-bow { position:absolute; top:20%; left:12%; color:#a80f24; font:58px Georgia,serif; }
+.ornament-caption { position:absolute; bottom:15%; color:#8c626a; font-size:9px; letter-spacing:.25em; }
+.welcome-bottomline { position:absolute; left:clamp(25px,5vw,64px); right:clamp(25px,5vw,64px); bottom:22px; display:flex; justify-content:space-between; color:#a77d83; font-size:8px; letter-spacing:.18em; }
+@media(max-width:700px) {
+  .welcome-frame { min-height:calc(100dvh - 24px); grid-template-columns:1fr; gap:0; padding:100px 26px 58px; align-content:center; }
+  .welcome-content { padding-top:10px; text-align:center; margin:auto; }
+  .welcome-content h1 { font-size:clamp(46px, 13vw, 64px); }
+  .welcome-copy { margin:18px auto 24px; font-size:14px; }
+  .welcome-ornament { min-height:190px; grid-row:1; margin:0 auto 8px; width:100%; }
+  .ornament-ring { width:min(48vw,190px); }
+  .ornament-ring:before { width:min(40vw,155px); }
+  .ornament-ring:after { width:min(32vw,125px); }
+  .ornament-star { top:4%; right:22%; font-size:36px; }
+  .ornament-bow { top:12%; left:22%; font-size:40px; }
+  .ornament-caption { bottom:4%; font-size:8px; }
+  .welcome-topline { top:20px; left:24px; }
+  .welcome-bottomline { bottom:15px; left:24px; right:24px; font-size:7px; }
+}

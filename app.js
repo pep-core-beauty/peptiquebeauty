@@ -814,13 +814,13 @@ trackingInput?.addEventListener('keydown', e => {
   }
 });
 
-// Welcome screen: keep the existing storefront hidden until the visitor enters.
+// Welcome screen: keep the storefront hidden while visitors explore the resource hub.
 document.body.classList.add('welcome-gate');
 const welcomeScreen = document.querySelector('#welcome-screen');
+const welcomeHub = document.querySelector('#welcome-hub');
 document.querySelector('#enter-shop')?.addEventListener('click', () => {
-  document.body.classList.remove('welcome-gate');
-  if (welcomeScreen) welcomeScreen.hidden = true;
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!welcomeScreen || !welcomeHub) return;
+  welcomeScreen.scrollTo({ top: welcomeHub.offsetTop - 8, behavior: 'smooth' });
 });
 
 syncCategoryFilters();renderProducts();updateCart();loadLiveStocks();

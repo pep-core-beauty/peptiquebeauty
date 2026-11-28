@@ -13,7 +13,7 @@
 <body>
 
   <section id="welcome-screen" class="welcome-screen" aria-label="Welcome to Peptique">
-    <div class="welcome-frame">
+    <div class="welcome-frame" id="welcome-frame">
       <div class="welcome-topline">
         <span class="welcome-monogram">P</span>
         <span class="welcome-wordmark">PEPTIQUE <small>BEAUTY PH</small></span>
@@ -22,7 +22,7 @@
         <p class="welcome-kicker">ELEVATE · GLOW · BECOME</p>
         <h1>A little beauty.<br><em>A lot of care.</em></h1>
         <p class="welcome-copy">Welcome to Peptique — explore our curated collection and discover your next favorite.</p>
-        <button class="welcome-enter" id="enter-shop" type="button" onclick="document.body.classList.remove('welcome-gate'); document.getElementById('welcome-screen').hidden = true; window.scrollTo(0, 0);">ENTER THE SHOP <span aria-hidden="true">→</span></button>
+        <button class="welcome-enter" id="enter-shop" type="button">EXPLORE PEPTIQUE <span aria-hidden="true">↓</span></button>
         <p class="welcome-footnote">WHERE BEAUTY MEETS CARE</p>
       </div>
       <div class="welcome-ornament" aria-hidden="true">

@@ -660,3 +660,6 @@ body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
   .welcome-topline { top:20px; left:24px; }
   .welcome-bottomline { bottom:15px; left:24px; right:24px; font-size:7px; }
 }
+
+/* Ensure the entry screen is fully removed after entering the shop. */
+.welcome-screen[hidden] { display: none !important; }

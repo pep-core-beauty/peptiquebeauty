@@ -58,15 +58,19 @@
     <section class="hub-page" id="hub-page-calculator" hidden>
       <button class="hub-back" type="button" data-hub-back>← BACK TO RESOURCES</button>
       <p class="hub-eyebrow">TOOLS &amp; EDUCATION</p><h2 class="hub-page-title">Peptide <em>Calculator</em></h2>
-      <p class="hub-page-intro">Estimate the theoretical molecular weight of a peptide from its one-letter amino-acid sequence.</p>
-      <div class="hub-tool-card">
+      <p class="hub-page-intro">Explore amino-acid sequences and estimate theoretical molecular weight for educational chemistry reference.</p>
+      <div class="hub-tool-card peptide-tool">
+        <div class="peptide-tool-heading"><span class="hub-section-label">01 · BUILD YOUR SEQUENCE</span><span class="peptide-tool-note">20 standard amino acids</span></div>
+        <div class="amino-acid-palette" id="amino-acid-palette" aria-label="Add amino acid to sequence">
+          <button type="button" data-aa="A" title="Alanine">A</button><button type="button" data-aa="C" title="Cysteine">C</button><button type="button" data-aa="D" title="Aspartic acid">D</button><button type="button" data-aa="E" title="Glutamic acid">E</button><button type="button" data-aa="F" title="Phenylalanine">F</button><button type="button" data-aa="G" title="Glycine">G</button><button type="button" data-aa="H" title="Histidine">H</button><button type="button" data-aa="I" title="Isoleucine">I</button><button type="button" data-aa="K" title="Lysine">K</button><button type="button" data-aa="L" title="Leucine">L</button><button type="button" data-aa="M" title="Methionine">M</button><button type="button" data-aa="N" title="Asparagine">N</button><button type="button" data-aa="P" title="Proline">P</button><button type="button" data-aa="Q" title="Glutamine">Q</button><button type="button" data-aa="R" title="Arginine">R</button><button type="button" data-aa="S" title="Serine">S</button><button type="button" data-aa="T" title="Threonine">T</button><button type="button" data-aa="V" title="Valine">V</button><button type="button" data-aa="W" title="Tryptophan">W</button><button type="button" data-aa="Y" title="Tyrosine">Y</button>
+        </div>
         <label for="peptide-sequence">AMINO-ACID SEQUENCE</label>
-        <textarea id="peptide-sequence" rows="3" placeholder="Example: ACDEFG" autocapitalize="characters" spellcheck="false"></textarea>
-        <p class="hub-helper">Use standard one-letter amino-acid codes (A, C, D, E, F, G, H, I, K, L, M, N, P, Q, R, S, T, V, W, Y).</p>
-        <button class="hub-primary" id="calculate-peptide" type="button">CALCULATE MOLECULAR WEIGHT</button>
+        <textarea id="peptide-sequence" rows="3" placeholder="Enter or build a sequence, e.g. ACDEFG" autocapitalize="characters" spellcheck="false"></textarea>
+        <div class="peptide-tool-actions"><button class="hub-primary" id="calculate-peptide" type="button">CALCULATE MOLECULAR WEIGHT</button><button class="hub-secondary" id="clear-peptide" type="button">CLEAR</button></div>
+        <p class="hub-helper">Select amino-acid letters above to build a sequence, or type it directly. Spaces and line breaks are ignored.</p>
         <div class="hub-calculation-result" id="peptide-result" hidden aria-live="polite"></div>
       </div>
-      <p class="hub-disclaimer">Educational chemistry estimate only. This tool does not calculate doses, concentrations, reconstitution volumes, injection amounts, or treatment recommendations. Actual molecular mass may vary with modifications, salts, terminal groups, and other structural features.</p>
+      <p class="hub-disclaimer"><strong>RESEARCH USE ONLY · EDUCATIONAL CHEMISTRY TOOL.</strong> This calculator estimates the average molecular weight of an unmodified, linear peptide using standard residue masses. It does not calculate dose, concentration, diluent or reconstitution volume, syringe units, injection amount, or treatment instructions. Modifications, salts, terminal groups, disulfide bonds, and other structural features can change actual molecular mass. Not for human or veterinary use.</p>
     </section>
 
     <section class="hub-page" id="hub-page-consult" hidden>

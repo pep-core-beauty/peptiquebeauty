@@ -701,7 +701,7 @@ body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
 
 
 
-/* TEMPORARY OFFICIAL-PLATFORM UPDATE */
+/* OFFICIAL TIKTOK ACCOUNT UPDATE */
 .platform-notice { margin:24px 0 26px; padding:22px 24px; border:1px solid #e8c9cf; border-left:3px solid #8a1731; border-radius:16px; background:linear-gradient(135deg,#fff9f8 0%,#fff 100%); color:#5b3039; }
 .platform-notice-kicker { margin:0 0 9px; color:#9b2943; font-size:10px; font-weight:800; letter-spacing:.19em; }
 .platform-notice h3 { margin:0 0 9px; color:#7b0f22; font-family:Georgia,serif; font-size:clamp(19px,2.5vw,24px); font-weight:500; }
@@ -711,3 +711,6 @@ body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
 .hub-social-platforms { gap:12px 18px; }
 .social-strip-copy { margin:-5px 0 18px; color:#947b80; font-size:13px; }
 @media(max-width:600px) { .platform-notice { padding:18px 16px; } .platform-notice p:not(.platform-notice-kicker) { font-size:12px; } }
+/* Official TikTok link in the platform update */
+.platform-notice a { color:#7b0f22; font-weight:800; text-decoration:underline; text-decoration-color:#d8aab4; text-underline-offset:3px; }
+.platform-notice a:hover { color:#a80f24; }

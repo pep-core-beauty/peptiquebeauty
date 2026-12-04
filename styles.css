@@ -714,3 +714,34 @@ body.welcome-gate > :not(#welcome-screen) { visibility: hidden; }
 /* Official TikTok link in the platform update */
 .platform-notice a { color:#7b0f22; font-weight:800; text-decoration:underline; text-decoration-color:#d8aab4; text-underline-offset:3px; }
 .platform-notice a:hover { color:#a80f24; }
+
+
+
+/* Research Protocols — Reference Documents */
+.reference-documents { margin: 1.5rem 0; }
+.reference-documents-heading { margin: 1.5rem 0 1rem; }
+.reference-documents-heading h3 { margin: .25rem 0; color: var(--burgundy, #76263f); font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.reference-documents-heading h3 em { color: var(--pink, #ed3f8e); font-style: normal; }
+.reference-documents-heading > p:last-child { margin: .35rem 0 0; color: var(--muted, #806b72); }
+.reference-doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+.reference-doc-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  text-decoration: none; color: inherit; background: #fff;
+  border: 1px solid rgba(125, 42, 73, .13); border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(91, 38, 58, .07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.reference-doc-card:hover, .reference-doc-card:focus-visible {
+  transform: translateY(-3px); box-shadow: 0 12px 26px rgba(91, 38, 58, .13);
+  outline: 2px solid rgba(237, 63, 142, .35); outline-offset: 2px;
+}
+.reference-doc-card img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: top center; background: #fff3f7; }
+.reference-doc-title { padding: .8rem .85rem .35rem; font-weight: 700; line-height: 1.35; font-size: .94rem; }
+.reference-doc-action { padding: .35rem .85rem .9rem; color: var(--pink, #ed3f8e); font-size: .72rem; font-weight: 800; letter-spacing: .06em; }
+.hub-disclaimer strong { color: var(--burgundy, #76263f); }
+@media (max-width: 520px) {
+  .reference-doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .reference-doc-card { border-radius: 12px; }
+  .reference-doc-title { padding: .65rem .65rem .25rem; font-size: .83rem; }
+  .reference-doc-action { padding: .3rem .65rem .7rem; font-size: .65rem; }
+}
